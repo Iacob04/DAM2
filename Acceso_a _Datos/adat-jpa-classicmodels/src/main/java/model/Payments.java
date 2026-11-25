@@ -1,5 +1,5 @@
 package model;
-// Generated 18 nov 2026, 14:16:01 by Hibernate Tools 6.5.2.Final
+// Generated 25 nov 2026, 14:07:43 by Hibernate Tools 6.5.2.Final
 
 
 import jakarta.persistence.AttributeOverride;
