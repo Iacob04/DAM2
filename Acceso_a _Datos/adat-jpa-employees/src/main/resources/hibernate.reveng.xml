@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-reverse-engineering PUBLIC "-//Hibernate/Hibernate Reverse Engineering DTD 3.0//EN" "http://hibernate.org/dtd/hibernate-reverse-engineering-3.0.dtd">
+<hibernate-reverse-engineering>
+	<!-- Los filtros se evaluan en orden: las dos vistas se excluyen y el resto de tablas se incluye -->
+	<table-filter match-name="current_dept_emp" exclude="true"/>
+	<table-filter match-name="dept_emp_latest_date" exclude="true"/>
+	<table-filter match-name=".*"/>
+</hibernate-reverse-engineering>
