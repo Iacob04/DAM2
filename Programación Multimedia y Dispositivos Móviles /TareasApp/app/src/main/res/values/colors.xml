@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/values/colors.xml -->
+<resources>
+    <color name="tarea_completada">#E8F5E9</color>
+    <color name="tarea_pendiente">#FFFFFF</color>
+</resources>

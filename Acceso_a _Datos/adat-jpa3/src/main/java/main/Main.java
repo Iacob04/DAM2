@@ -6,6 +6,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import model.*;
 
@@ -21,6 +22,8 @@ public class Main {
 			// listadoNombresPaises(em);
 			verIdiomas(em, "Spain");
 			paisesDeUnContinente(em,"Europe2z ");
+			modificaNombrePais(em, "Spain", "Espanna");
+			borrarContinente(em, "Europe");
 		} catch (Exception e) {
 			System.out.println("Error: " + e.getMessage());
 		}
@@ -69,5 +72,25 @@ public class Main {
 	}
 	
 	
-	public static void insertarIdiomaPais(Entit)
+	public static void modificaNombrePais(EntityManager em ,String viejo, String nuevo) {
+		
+		EntityTransaction tx = em.getTransaction();
+		String jpql = "FROM Countries WHERE name = viejo";
+		try {
+			tx.begin();
+			Countries c = em.createQuery(jpql, Countries.class)
+					.setParameter("viejo", viejo)
+					.getSingleResult();
+			c.setName(nuevo);
+			System.out.println("Exito");
+			tx.commit();
+			
+		}catch (Exception e) {
+			System.out.println("Error: "+ e.getLocalizedMessage());
+			tx.rollback();
+		}
+		
+	}
+	
+	
 }
